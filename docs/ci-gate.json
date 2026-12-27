@@ -1,0 +1,41 @@
+{
+  "legacy_0.5.0": {
+    "gate_exit": 2,
+    "assess_calibrated_exit": 0,
+    "assess_no_safety_exit": 0,
+    "p_upper_calibrated": 0.5926,
+    "p_upper_no_safety": 0.4923,
+    "aleppo_calibrated": "INSPECT_FIRST",
+    "aleppo_no_safety": "RESTRICTED"
+  },
+  "fixed_0.6.0": {
+    "identical": {
+      "exit": 0,
+      "output": "baseline:  p_upper 0.5926 scheduled 3360 gates {'Kahramanmaras centre': 'DO_NOT_REOCCUPY', 'Gaziantep': 'INSPECT_FIRST', 'Hatay/Antakya': 'INSPECT_FIRST', 'Aleppo (Syria)': 'INSPECT_FIRST'}\ncandidate: p_upper 0.5926 scheduled 3360 gates {'Kahramanmaras centre': 'DO_NOT_REOCCUPY', 'Gaziantep': 'INSPECT_FIRST', 'Hatay/Antakya': 'INSPECT_FIRST', 'Aleppo (Syria)': 'INSPECT_FIRST'}\ngate: PASS"
+    },
+    "regressed": {
+      "exit": 1,
+      "output": "baseline:  p_upper 0.5926 scheduled 3360 gates {'Kahramanmaras centre': 'DO_NOT_REOCCUPY', 'Gaziantep': 'INSPECT_FIRST', 'Hatay/Antakya': 'INSPECT_FIRST', 'Aleppo (Syria)': 'INSPECT_FIRST'}\ncandidate: p_upper 0.4923 scheduled 3360 gates {'Kahramanmaras centre': 'DO_NOT_REOCCUPY', 'Gaziantep': 'INSPECT_FIRST', 'Hatay/Antakya': 'INSPECT_FIRST', 'Aleppo (Syria)': 'RESTRICTED'}\nVIOLATION: protective change: safety upper bound removed (no_safety false->true; calibrated kappa inflation dropped)\nVIOLATION: district gate downgrade Aleppo (Syria): INSPECT_FIRST->RESTRICTED on the identical sequence (drop 1 > 0)\nVIOLATION: p_upper 0.5926->0.4923 (-10.03pp > 2.0pp)\ngate: FAIL"
+    },
+    "missing_file": {
+      "exit": 3,
+      "output": "sakangate gate: refusing scenario: scenario file not found: examples/ci-gate/nope.json"
+    },
+    "different_districts": {
+      "exit": 3,
+      "output": "sakangate gate: refusing scenario: baseline and candidate districts differ; the gate compares safety/crew configurations on the identical mainshock, aftershock catalog and districts only"
+    },
+    "unknown_key": {
+      "exit": 3,
+      "output": "sakangate gate: refusing scenario: scenario /tmp/tmp9pa5yo1d/unknown.json: expected object with only ['input', 'no_safety']"
+    },
+    "no_safety_not_bool": {
+      "exit": 3,
+      "output": "sakangate gate: refusing scenario: scenario /tmp/tmp9pa5yo1d/bool.json: no_safety must be true/false"
+    },
+    "missing_input": {
+      "exit": 3,
+      "output": "sakangate gate: refusing scenario: scenario /tmp/tmp9pa5yo1d/noinput.json: 'input' assessment object is required"
+    }
+  }
+}

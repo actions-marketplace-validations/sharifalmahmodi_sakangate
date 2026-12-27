@@ -2,6 +2,9 @@
 
 ```
 sakangate assess INPUT.json [--json] [--no-safety]
+sakangate gate --baseline B.json --candidate C.json [--max-gate-drop 0]
+               [--max-p-upper-drop-pp 2] [--max-scheduled-drop-pct 2]
+               [--allow-protective-change] [--format text|json]
 ```
 
 - `INPUT.json`: `mainshock {magnitude, depth_km, days_since}`,
@@ -32,5 +35,13 @@ Exit code 0 on success, 2 when the input is refused (e.g. duplicate
 district names), with the reason on stderr. The tool reads only the input file and the bundled
 model JSON; it never touches the network.
 
-GitHub Action: `uses: sharifalmahmodi/sakangate@v0.1.0` with
-`input: path/to/assessment.json` runs the same assessment in CI.
+- `gate` (0.6.0): scenario files are `{input: <assessment payload>,
+  no_safety?: bool}`. Baseline and candidate must share the identical
+  mainshock, aftershocks and districts (refused by name, exit 3); only
+  `no_safety`, `crews` and `buildings_per_crew_day` may differ. Exit 1
+  with named violations when protection weakens beyond the thresholds,
+  0 on pass. Examples: `examples/ci-gate/`.
+
+GitHub Action: `uses: sharifalmahmodi/sakangate@v0.6.0` with
+`input: path/to/assessment.json` runs the assessment in CI, or with
+`baseline:`/`candidate:` scenario paths runs the re-occupancy gate.
