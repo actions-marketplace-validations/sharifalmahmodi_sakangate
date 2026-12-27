@@ -1,4 +1,5 @@
-"""CLI: sakangate assess input.json [--json] [--no-safety]"""
+"""CLI: sakangate assess input.json [--json] [--no-safety]
+       sakangate gate --baseline B.json --candidate C.json (0.6.0 CI gate)"""
 import argparse
 import json
 import sys
@@ -53,7 +54,42 @@ def main(argv=None):
     a.add_argument("--json", action="store_true", help="print JSON instead of the sheet")
     a.add_argument("--no-safety", action="store_true",
                    help="gate on the raw probability instead of the safety upper bound")
+    g = sub.add_parser("gate", help="CI gate: fail if a candidate safety/crew "
+                       "config weakens re-occupancy protection vs a baseline "
+                       "on the identical sequence")
+    g.add_argument("--baseline", required=True)
+    g.add_argument("--candidate", required=True)
+    g.add_argument("--max-gate-drop", type=int, default=0)
+    g.add_argument("--max-p-upper-drop-pp", type=float, default=2.0)
+    g.add_argument("--max-scheduled-drop-pct", type=float, default=2.0)
+    g.add_argument("--allow-protective-change", action="store_true")
+    g.add_argument("--format", choices=("text", "json"), default="text")
     args = parser.parse_args(argv)
+    if args.cmd == "gate":
+        from .contracts import InputContractError
+        from .gate import compare_scenarios, load_scenario
+        try:
+            result = compare_scenarios(
+                load_scenario(args.baseline), load_scenario(args.candidate),
+                max_gate_drop=args.max_gate_drop,
+                max_p_upper_drop_pp=args.max_p_upper_drop_pp,
+                max_scheduled_drop_pct=args.max_scheduled_drop_pct,
+                allow_protective_change=args.allow_protective_change)
+        except (InputContractError, ModelContractError) as exc:
+            print(f"sakangate gate: refusing scenario: {exc}", file=sys.stderr)
+            return 3
+        if args.format == "json":
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        else:
+            b, c = result["baseline"], result["candidate"]
+            print(f"baseline:  p_upper {b['p_upper']} scheduled "
+                  f"{b['scheduled_buildings']} gates {b['districts']}")
+            print(f"candidate: p_upper {c['p_upper']} scheduled "
+                  f"{c['scheduled_buildings']} gates {c['districts']}")
+            for v in result["violations"]:
+                print(f"VIOLATION: {v}")
+            print("gate: PASS" if result["passed"] else "gate: FAIL")
+        return 0 if result["passed"] else 1
     try:
         with open(args.input, encoding="utf-8") as fh:
             payload = json.load(fh)
