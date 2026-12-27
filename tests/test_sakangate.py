@@ -332,5 +332,36 @@ class TestInputContract(unittest.TestCase):
             assess(payload)
 
 
+class TestCiGate(unittest.TestCase):
+    """0.6.0: baseline-vs-candidate re-occupancy gate."""
+
+    def _scenario(self, **kw):
+        payload = {"mainshock": {"magnitude": 7.8, "depth_km": 10, "days_since": 7},
+                   "aftershocks": [dict(a) for a in AFTER],
+                   "districts": [dict(d) for d in DISTRICTS], "crews": 2}
+        payload.update(kw.pop("payload", {}))
+        return {"input": payload, "no_safety": kw.get("no_safety", False)}
+
+    def test_identical_passes_no_safety_fails_named(self):
+        from sakangate.gate import compare_scenarios
+        base = self._scenario()
+        self.assertTrue(compare_scenarios(base, self._scenario())["passed"])
+        result = compare_scenarios(base, self._scenario(no_safety=True))
+        self.assertFalse(result["passed"])
+        self.assertTrue(any("safety upper bound removed" in v
+                            for v in result["violations"]))
+
+    def test_capacity_cut_and_different_districts(self):
+        from sakangate.contracts import InputContractError
+        from sakangate.gate import compare_scenarios
+        base = self._scenario()
+        cut = compare_scenarios(base, self._scenario(payload={"crews": 1}))
+        self.assertTrue(any("capacity lowered" in v for v in cut["violations"]))
+        other = self._scenario()
+        other["input"]["districts"][0]["fragility"] = 0.1
+        with self.assertRaises(InputContractError):
+            compare_scenarios(base, other)
+
+
 if __name__ == "__main__":
     unittest.main()
