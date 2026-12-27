@@ -1,5 +1,9 @@
 name: "SakanGate assess / re-occupancy gate"
-description: "Run the SakanGate aftershock re-occupancy gate on a JSON input in CI, or fail when a candidate safety/crew config weakens protection vs a baseline."
+description: "Run the SakanGate re-occupancy gate in CI, or fail when a candidate config weakens protection vs a baseline."
+author: "Sharif Ahmed Mohammed Musaed AL-MAHMODI"
+branding:
+  icon: home
+  color: orange
 inputs:
   input:
     description: "Path to the assessment JSON file (assess mode)"
