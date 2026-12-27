@@ -4,6 +4,22 @@ All notable changes to SakanGate. Semantic versioning; the model JSON and
 gate thresholds are part of the public behaviour and only change in minor
 releases with the evaluation re-run and printed.
 
+## [0.6.0] - 2026-12-27
+- CI re-occupancy gate: `sakangate gate --baseline --candidate` compares
+  safety/crew configurations on the identical mainshock, aftershock
+  catalog and districts (differences refused by name, exit 3); exit 1
+  with named violations when the safety upper bound is removed,
+  inspection capacity is lowered, a district gate downgrades, p_upper
+  drops >2pp, or scheduled buildings fall >2%. Legacy measured live on
+  0.5.0: `gate` invalid choice exit 2; Turkey 2023 day-7 assess exit 0
+  calibrated (p_upper 0.5926, Aleppo INSPECT_FIRST) and --no-safety
+  (0.4923, Aleppo RESTRICTED). Composite Action gains baseline/candidate
+  gate mode (assess unchanged); CI reoccupancy-gate job runs the shipped
+  action on the passing pair and asserts the regressed pair fails.
+  Residual declared: policy gate over one sequence scenario, operator
+  thresholds. Headline LOSO unchanged, not re-run.
+  scripts/ci_gate_benchmark.py + docs/ci-gate.json; 2 new tests (37 total).
+
 ## [0.5.0] - 2026-12-26
 - Input contract: the assessment payload is validated whole before scoring
   and refused by field name (mainshock/aftershock/district types and wide

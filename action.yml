@@ -1,13 +1,23 @@
-name: "SakanGate assess"
-description: "Run the SakanGate aftershock re-occupancy gate on a JSON input in CI"
+name: "SakanGate assess / re-occupancy gate"
+description: "Run the SakanGate aftershock re-occupancy gate on a JSON input in CI, or fail when a candidate safety/crew config weakens protection vs a baseline."
 inputs:
   input:
-    description: "Path to the assessment JSON file"
-    required: true
+    description: "Path to the assessment JSON file (assess mode)"
+    required: false
+  baseline:
+    description: "Baseline scenario JSON (gate mode; with candidate)"
+    required: false
+  candidate:
+    description: "Candidate scenario JSON (gate mode; with baseline)"
+    required: false
 runs:
   using: "composite"
   steps:
     - shell: bash
       run: |
         python3 -m pip install --quiet "${{ github.action_path }}"
-        sakangate assess "${{ inputs.input }}"
+        if [ -n "${{ inputs.baseline }}" ]; then
+          sakangate gate --baseline "${{ inputs.baseline }}" --candidate "${{ inputs.candidate }}"
+        else
+          sakangate assess "${{ inputs.input }}"
+        fi

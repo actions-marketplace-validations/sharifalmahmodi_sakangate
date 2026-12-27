@@ -154,6 +154,25 @@ Protocol: `scripts/input_contract_benchmark.py` → `docs/input-contract.json`.
 
 ![Input-contract benchmark, real output](docs/screenshots/07-input-contract.png)
 
+**CI re-occupancy gate (0.6.0):** `assess` alone cannot see a *config*
+regression. Measured live on 0.5.0: `sakangate gate` was an invalid choice
+(exit 2), and on the real Turkey 2023 day-7 example removing the calibrated
+safety upper bound (`--no-safety`) cut p_upper 0.5926 → 0.4923 and silently
+downgraded Aleppo (Syria) `INSPECT_FIRST → RESTRICTED` — exit 0 both ways.
+Now `sakangate gate --baseline B.json --candidate C.json` assesses both
+scenarios (`{input, no_safety?}`) on the identical mainshock, aftershock
+catalog and districts (differences refused by name, exit 3) and fails
+(exit 1, named violations) when the safety bound is removed, inspection
+capacity is lowered, a district gate downgrades, p_upper drops >2pp, or
+scheduled buildings fall >2% (thresholds are operator flags). The shipped
+composite Action gains the same baseline/candidate mode; CI runs it on the
+passing pair and asserts the regressed pair fails. Declared residual: a
+policy gate over one sequence scenario, not a re-validation. Headline LOSO
+unchanged, not re-run. Protocol: `scripts/ci_gate_benchmark.py` →
+`docs/ci-gate.json`.
+
+![CI re-occupancy gate on the real Turkey 2023 day-7 example](docs/screenshots/08-ci-gate.png)
+
 
 
 No internet, no account, no dependencies: Python ≥3.9 standard library only.
