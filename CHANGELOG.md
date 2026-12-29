@@ -4,6 +4,36 @@ All notable changes to SakanGate. Semantic versioning; the model JSON and
 gate thresholds are part of the public behaviour and only change in minor
 releases with the evaluation re-run and printed.
 
+## [0.7.0] - 2026-12-30
+- Gate contract: scenario identity is now the whole input payload minus
+  an allowlist — only `crews` may differ in the input (plus `_`-prefixed
+  metadata keys at any level) and `no_safety` at scenario level; any
+  other difference (incl. `buildings_per_crew_day`, `date`, unknown
+  keys) is refused by differing path name before scoring, with absent
+  `buildings_per_crew_day` compared by its effective default 25. Gate
+  parameters are validated before scoring and refused by name:
+  `max_gate_drop` int >= 0 (bool/float refused, even integral floats),
+  `max_p_upper_drop_pp`/`max_scheduled_drop_pct` finite numbers >= 0
+  (bool/NaN/inf/string refused), `allow_protective_change` a real bool.
+  Measured live on unmodified 0.6.0 with examples/ci-gate/baseline.json
+  (crews 6, buildings_per_crew_day 40, capacity 240/day, scheduled 3360,
+  p_upper 0.5926): honest crew cut 6 -> 2 failed (capacity 240 -> 80,
+  scheduled 3360 -> 1120) but masking it at 2 x 120 passed (1x240 and
+  3x80 also passed); grid crews 1..5 x multipliers 2/3/4/6/10 = 21 pass
+  / 4 fail / 0 refused. regressed.json passed fully disarmed via
+  max_gate_drop=NaN, max_p_upper_drop_pp=NaN,
+  max_scheduled_drop_pct=inf, allow_protective_change="false"; a string
+  threshold crashed with an unnamed TypeError. After: masked grid 25/25
+  refused by name, invalid parameters 16/16 refused by name, CLI
+  --max-p-upper-drop-pp nan/inf exit 3, controls unchanged (identical
+  pass, regressed fail, honest crew cut fail, explicit-default 25 pass,
+  crews increase pass, _comment-only diff pass). Residuals declared:
+  large finite thresholds / large max_gate_drop remain an explicit
+  operator disable; a genuine throughput change requires regenerating
+  the baseline; assess alone unchanged. Headline LOSO unchanged, not
+  re-run. scripts/gate_contract_benchmark.py + docs/gate-contract.json;
+  4 new tests (41 total).
+
 ## [0.6.0] - 2026-12-27
 - CI re-occupancy gate: `sakangate gate --baseline --candidate` compares
   safety/crew configurations on the identical mainshock, aftershock

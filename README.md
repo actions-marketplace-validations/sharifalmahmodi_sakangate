@@ -173,7 +173,39 @@ unchanged, not re-run. Protocol: `scripts/ci_gate_benchmark.py` →
 
 ![CI re-occupancy gate on the real Turkey 2023 day-7 example](docs/screenshots/08-ci-gate.png)
 
+**Gate contract (0.7.0):** the 0.6.0 gate trusted two things it should
+not have. Measured live on unmodified 0.6.0 with the shipped
+`examples/ci-gate/baseline.json` (crews 6, `buildings_per_crew_day` 40,
+capacity 240/day, scheduled 3360, p_upper 0.5926): an honest crew cut
+6 → 2 failed (capacity 240 → 80, scheduled 3360 → 1120), but masking it
+by inflating the throughput assumption 40 → 120 **passed** — over crews
+1–5 × `buildings_per_crew_day` multipliers 2/3/4/6/10, **21 passed, 4
+failed, 0 refused**. And `regressed.json` (p_upper 0.4923, Aleppo
+`INSPECT_FIRST → RESTRICTED`) passed when the gate itself was disarmed
+with `max_gate_drop=NaN`, `max_p_upper_drop_pp=NaN`,
+`max_scheduled_drop_pct=inf`, `allow_protective_change="false"`; a
+string threshold crashed with an unnamed `TypeError`. Now scenario
+identity is the whole input payload minus an allowlist — only `crews`
+may differ in the input (plus `_`-prefixed metadata keys at any level)
+and `no_safety` at scenario level; any other difference, including
+`buildings_per_crew_day`, `date` or an unknown key, is refused by
+differing path name (exit 3) before scoring, with absent
+`buildings_per_crew_day` compared by its effective default 25. Gate
+parameters are validated before scoring and refused by name:
+`max_gate_drop` an int ≥ 0 (bool and float refused, even integral
+floats), thresholds finite numbers ≥ 0 (bool/NaN/inf/string refused —
+CLI `--max-p-upper-drop-pp nan` exits 3), `allow_protective_change` a
+real bool. All four pre-registered bars pass: masked grid 25/25
+refused, invalid parameters 16/16 refused, CLI nan/inf exit 3, controls
+unchanged (identical passes, regressed and honest crew cut fail,
+explicit-default 25 passes, crews increase passes, `_comment`-only diff
+passes). Declared residuals: large *finite* thresholds or a large
+`max_gate_drop` remain an explicit, visible operator disable; a genuine
+throughput change requires regenerating the baseline; `assess` alone is
+unchanged. Headline LOSO unchanged, not re-run. Protocol:
+`scripts/gate_contract_benchmark.py` → `docs/gate-contract.json`.
 
+![Gate contract: masked crew cut and NaN threshold refused by name](docs/screenshots/09-gate-contract.png)
 
 No internet, no account, no dependencies: Python ≥3.9 standard library only.
 The model is an auditable JSON file (`src/sakangate/data/model.json`);
