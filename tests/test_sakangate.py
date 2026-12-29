@@ -363,5 +363,65 @@ class TestCiGate(unittest.TestCase):
             compare_scenarios(base, other)
 
 
+class TestGateContract(unittest.TestCase):
+    """0.7.0: whole-payload identity + validated gate parameters."""
+
+    def _scenario(self, **kw):
+        payload = {"mainshock": {"magnitude": 7.8, "depth_km": 10, "days_since": 7},
+                   "aftershocks": [dict(a) for a in AFTER],
+                   "districts": [dict(d) for d in DISTRICTS], "crews": 2}
+        payload.update(kw.pop("payload", {}))
+        return {"input": payload, "no_safety": kw.get("no_safety", False)}
+
+    def test_masked_crew_cut_refused_by_name(self):
+        # crews 2 -> 1 masked by inflating the throughput assumption
+        # (absent = 25) to 50: same product, refused, not passed.
+        from sakangate.contracts import InputContractError
+        from sakangate.gate import compare_scenarios
+        masked = self._scenario(payload={"crews": 1,
+                                         "buildings_per_crew_day": 50})
+        with self.assertRaises(InputContractError) as ctx:
+            compare_scenarios(self._scenario(), masked)
+        self.assertIn("buildings_per_crew_day", str(ctx.exception))
+        dated = self._scenario(payload={"date": "2023-02-13"})
+        with self.assertRaises(InputContractError) as ctx:
+            compare_scenarios(self._scenario(), dated)
+        self.assertIn("input.date", str(ctx.exception))
+
+    def test_invalid_gate_parameters_refused_by_name(self):
+        from sakangate.contracts import InputContractError
+        from sakangate.gate import compare_scenarios
+        base, reg = self._scenario(), self._scenario(no_safety=True)
+        for kw in ({"max_gate_drop": math.nan}, {"max_gate_drop": 1.0},
+                   {"max_gate_drop": True}, {"max_gate_drop": -1},
+                   {"max_p_upper_drop_pp": math.nan},
+                   {"max_p_upper_drop_pp": math.inf},
+                   {"max_p_upper_drop_pp": "2"},
+                   {"max_scheduled_drop_pct": math.inf},
+                   {"allow_protective_change": "false"},
+                   {"allow_protective_change": 1}):
+            with self.assertRaises(InputContractError, msg=str(kw)) as ctx:
+                compare_scenarios(base, reg, **kw)
+            self.assertIn(next(iter(kw)), str(ctx.exception))
+
+    def test_controls_identical_increase_and_honest_cut(self):
+        from sakangate.gate import compare_scenarios
+        base = self._scenario()
+        self.assertTrue(compare_scenarios(base, self._scenario())["passed"])
+        self.assertTrue(compare_scenarios(
+            base, self._scenario(payload={"crews": 4}))["passed"])
+        cut = compare_scenarios(base, self._scenario(payload={"crews": 1}))
+        self.assertFalse(cut["passed"])
+        self.assertTrue(any("capacity lowered" in v
+                            for v in cut["violations"]))
+
+    def test_explicit_default_and_metadata_pass(self):
+        from sakangate.gate import compare_scenarios
+        base = self._scenario()  # buildings_per_crew_day absent = 25
+        explicit = self._scenario(payload={"buildings_per_crew_day": 25,
+                                           "_comment": "operator note"})
+        self.assertTrue(compare_scenarios(base, explicit)["passed"])
+
+
 if __name__ == "__main__":
     unittest.main()
