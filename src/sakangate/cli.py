@@ -1,5 +1,5 @@
 """CLI: sakangate assess input.json [--json] [--no-safety]
-       sakangate gate --baseline B.json --candidate C.json (0.6.0 CI gate)"""
+       sakangate gate --baseline B.json --candidate C.json (CI gate, 0.7.0 contract)"""
 import argparse
 import json
 import sys
