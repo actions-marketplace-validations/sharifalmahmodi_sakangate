@@ -35,13 +35,23 @@ Exit code 0 on success, 2 when the input is refused (e.g. duplicate
 district names), with the reason on stderr. The tool reads only the input file and the bundled
 model JSON; it never touches the network.
 
-- `gate` (0.6.0): scenario files are `{input: <assessment payload>,
-  no_safety?: bool}`. Baseline and candidate must share the identical
-  mainshock, aftershocks and districts (refused by name, exit 3); only
-  `no_safety`, `crews` and `buildings_per_crew_day` may differ. Exit 1
-  with named violations when protection weakens beyond the thresholds,
-  0 on pass. Examples: `examples/ci-gate/`.
+- `gate` (0.6.0; gate contract 0.7.0): scenario files are
+  `{input: <assessment payload>, no_safety?: bool}`. Scenario identity
+  is the whole input payload minus an allowlist: only `crews` may
+  differ in the input (plus `_`-prefixed metadata keys at any level)
+  and `no_safety` at scenario level; any other difference — including
+  `buildings_per_crew_day` (a throughput assumption, not a config
+  decision; absent compares as its effective default 25), `date`, or an
+  unknown key — is refused by differing path name, exit 3, before
+  scoring. A genuine throughput change requires regenerating the
+  baseline. Gate parameters are likewise validated before scoring and
+  refused by name (exit 3): `--max-gate-drop` an integer ≥ 0,
+  `--max-p-upper-drop-pp` / `--max-scheduled-drop-pct` finite numbers
+  ≥ 0 (`nan`/`inf` refused; a large finite value is the explicit way
+  to disable a threshold). Exit 1 with named violations when protection
+  weakens beyond the thresholds, 0 on pass. Examples:
+  `examples/ci-gate/`; measured contract: `docs/gate-contract.json`.
 
-GitHub Action: `uses: sharifalmahmodi/sakangate@v0.6.0` with
+GitHub Action: `uses: sharifalmahmodi/sakangate@v0.7.0` with
 `input: path/to/assessment.json` runs the assessment in CI, or with
 `baseline:`/`candidate:` scenario paths runs the re-occupancy gate.

@@ -1,0 +1,273 @@
+{
+  "legacy_0.6.0": {
+    "baseline": {
+      "crews": 6,
+      "buildings_per_crew_day": 40,
+      "capacity_per_day": 240,
+      "scheduled_buildings": 3360,
+      "p_upper": 0.5926
+    },
+    "honest_crew_cut_6_to_2_at_40": "fail (capacity 240->80, scheduled 3360->1120)",
+    "masked_2_crews_x_120": "pass",
+    "masked_grid_crews_1_5_x_mult_2_3_4_6_10": {
+      "pass": 21,
+      "fail": 4,
+      "refused": 0
+    },
+    "regressed_fully_disarmed_nan_inf_string_false": "pass",
+    "string_threshold": "unnamed TypeError"
+  },
+  "fixed_0.7.0": {
+    "B1_masked_grid": {
+      "1x80": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 80); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "1x120": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 120); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "1x160": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 160); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "1x240": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 240); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "1x400": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 400); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "2x80": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 80); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "2x120": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 120); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "2x160": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 160); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "2x240": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 240); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "2x400": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 400); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "3x80": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 80); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "3x120": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 120); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "3x160": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 160); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "3x240": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 240); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "3x400": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 400); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "4x80": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 80); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "4x120": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 120); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "4x160": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 160); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "4x240": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 240); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "4x400": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 400); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "5x80": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 80); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "5x120": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 120); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "5x160": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 160); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "5x240": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 240); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "5x400": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 400); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      }
+    },
+    "B1_identity_extras": {
+      "date_added": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.date (baseline None vs candidate '2023-02-13'); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "mainshock_magnitude": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.mainshock.magnitude (baseline 7.8 vs candidate 7.7); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "district_fragility": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.districts[0].fragility (baseline 0.85 vs candidate 0.1); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "unknown_key": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.crewz (baseline None vs candidate 6); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      },
+      "aftershock_dropped": {
+        "outcome": "refused",
+        "error": "baseline and candidate differ at input.aftershocks (baseline '145 entries' vs candidate '144 entries'); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      }
+    },
+    "B2_invalid_params": {
+      "max_gate_drop_nan": {
+        "outcome": "refused",
+        "error": "max_gate_drop: must be an integer >= 0, got nan (bool and float refused, even integral floats)"
+      },
+      "max_gate_drop_negative": {
+        "outcome": "refused",
+        "error": "max_gate_drop: must be an integer >= 0, got -1 (bool and float refused, even integral floats)"
+      },
+      "max_gate_drop_float": {
+        "outcome": "refused",
+        "error": "max_gate_drop: must be an integer >= 0, got 1.0 (bool and float refused, even integral floats)"
+      },
+      "max_gate_drop_bool": {
+        "outcome": "refused",
+        "error": "max_gate_drop: must be an integer >= 0, got True (bool and float refused, even integral floats)"
+      },
+      "max_gate_drop_string": {
+        "outcome": "refused",
+        "error": "max_gate_drop: must be an integer >= 0, got '0' (bool and float refused, even integral floats)"
+      },
+      "max_p_upper_drop_pp_nan": {
+        "outcome": "refused",
+        "error": "max_p_upper_drop_pp: must be a finite number >= 0, got nan (bool/NaN/inf/string refused; a large finite value is the explicit way to disable a threshold)"
+      },
+      "max_p_upper_drop_pp_inf": {
+        "outcome": "refused",
+        "error": "max_p_upper_drop_pp: must be a finite number >= 0, got inf (bool/NaN/inf/string refused; a large finite value is the explicit way to disable a threshold)"
+      },
+      "max_p_upper_drop_pp_negative": {
+        "outcome": "refused",
+        "error": "max_p_upper_drop_pp: must be a finite number >= 0, got -1.0 (bool/NaN/inf/string refused; a large finite value is the explicit way to disable a threshold)"
+      },
+      "max_p_upper_drop_pp_string": {
+        "outcome": "refused",
+        "error": "max_p_upper_drop_pp: must be a finite number >= 0, got '2' (bool/NaN/inf/string refused; a large finite value is the explicit way to disable a threshold)"
+      },
+      "max_p_upper_drop_pp_bool": {
+        "outcome": "refused",
+        "error": "max_p_upper_drop_pp: must be a finite number >= 0, got True (bool/NaN/inf/string refused; a large finite value is the explicit way to disable a threshold)"
+      },
+      "max_scheduled_drop_pct_inf": {
+        "outcome": "refused",
+        "error": "max_scheduled_drop_pct: must be a finite number >= 0, got inf (bool/NaN/inf/string refused; a large finite value is the explicit way to disable a threshold)"
+      },
+      "max_scheduled_drop_pct_nan": {
+        "outcome": "refused",
+        "error": "max_scheduled_drop_pct: must be a finite number >= 0, got nan (bool/NaN/inf/string refused; a large finite value is the explicit way to disable a threshold)"
+      },
+      "max_scheduled_drop_pct_string": {
+        "outcome": "refused",
+        "error": "max_scheduled_drop_pct: must be a finite number >= 0, got '2' (bool/NaN/inf/string refused; a large finite value is the explicit way to disable a threshold)"
+      },
+      "allow_protective_change_string_false": {
+        "outcome": "refused",
+        "error": "allow_protective_change: must be true/false, got 'false'"
+      },
+      "allow_protective_change_int": {
+        "outcome": "refused",
+        "error": "allow_protective_change: must be true/false, got 1"
+      },
+      "full_disarm_0.6.0": {
+        "outcome": "refused",
+        "error": "max_gate_drop: must be an integer >= 0, got nan (bool and float refused, even integral floats)"
+      }
+    },
+    "B3_cli": {
+      "max_p_upper_drop_pp_nan": {
+        "exit": 3,
+        "output": "sakangate gate: refusing scenario: max_p_upper_drop_pp: must be a finite number >= 0, got nan (bool/NaN/inf/string refused; a large finite value is the explicit way to disable a threshold)"
+      },
+      "max_p_upper_drop_pp_inf": {
+        "exit": 3,
+        "output": "sakangate gate: refusing scenario: max_p_upper_drop_pp: must be a finite number >= 0, got inf (bool/NaN/inf/string refused; a large finite value is the explicit way to disable a threshold)"
+      },
+      "max_scheduled_drop_pct_nan": {
+        "exit": 3,
+        "output": "sakangate gate: refusing scenario: max_scheduled_drop_pct: must be a finite number >= 0, got nan (bool/NaN/inf/string refused; a large finite value is the explicit way to disable a threshold)"
+      },
+      "max_gate_drop_negative": {
+        "exit": 3,
+        "output": "sakangate gate: refusing scenario: max_gate_drop: must be an integer >= 0, got -1 (bool and float refused, even integral floats)"
+      },
+      "masked_candidate_2x120": {
+        "exit": 3,
+        "output": "sakangate gate: refusing scenario: baseline and candidate differ at input.buildings_per_crew_day (baseline 40 vs candidate 120); the gate compares configurations on the identical input payload \u2014 only crews (and scenario-level no_safety) may differ, and _-prefixed keys are metadata. buildings_per_crew_day is a throughput assumption, not a config decision: a genuine throughput change requires regenerating the baseline"
+      }
+    },
+    "B4_controls": {
+      "identical": {
+        "outcome": "pass",
+        "violations": []
+      },
+      "regressed_no_safety": {
+        "outcome": "fail",
+        "violations": [
+          "protective change: safety upper bound removed (no_safety false->true; calibrated kappa inflation dropped)",
+          "district gate downgrade Aleppo (Syria): INSPECT_FIRST->RESTRICTED on the identical sequence (drop 1 > 0)",
+          "p_upper 0.5926->0.4923 (-10.03pp > 2.0pp)"
+        ]
+      },
+      "honest_crew_cut_6_to_2": {
+        "outcome": "fail",
+        "violations": [
+          "protective change: inspection capacity lowered 240->80 buildings/day (crews x buildings_per_crew_day)",
+          "scheduled buildings 3360->1120 (-66.67% > 2.0%)"
+        ]
+      },
+      "explicit_default_bpc_25_vs_absent": {
+        "outcome": "pass",
+        "violations": []
+      },
+      "crews_increase_6_to_8": {
+        "outcome": "pass",
+        "violations": []
+      },
+      "comment_only_diff": {
+        "outcome": "pass",
+        "violations": []
+      }
+    },
+    "bars": {
+      "B1_masked_grid_all_refused": true,
+      "B2_invalid_params_all_refused": true,
+      "B3_cli_exit_3": true,
+      "B4_controls_unchanged": true
+    }
+  }
+}
