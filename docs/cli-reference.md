@@ -35,6 +35,14 @@ Exit code 0 on success, 2 when the input is refused (e.g. duplicate
 district names), with the reason on stderr. The tool reads only the input file and the bundled
 model JSON; it never touches the network.
 
+- Text door (0.8.0): every JSON file the tool reads (assess input,
+  gate scenarios, model artifact) is decoded strictly — duplicate
+  keys at any depth (identical values too), `NaN`/`Infinity`
+  constants, float overflow (`1e999`), integers over 30 digits,
+  nesting over 100, invalid UTF-8 and lone surrogates are refused by
+  name before scoring (assess exit 2; gate/model exit 3). Measured:
+  `docs/text-door.json`.
+
 - `gate` (0.6.0; gate contract 0.7.0): scenario files are
   `{input: <assessment payload>, no_safety?: bool}`. Scenario identity
   is the whole input payload minus an allowlist: only `crews` may
@@ -52,6 +60,6 @@ model JSON; it never touches the network.
   weakens beyond the thresholds, 0 on pass. Examples:
   `examples/ci-gate/`; measured contract: `docs/gate-contract.json`.
 
-GitHub Action: `uses: sharifalmahmodi/sakangate@v0.7.0` with
+GitHub Action: `uses: sharifalmahmodi/sakangate@v0.8.0` with
 `input: path/to/assessment.json` runs the assessment in CI, or with
 `baseline:`/`candidate:` scenario paths runs the re-occupancy gate.

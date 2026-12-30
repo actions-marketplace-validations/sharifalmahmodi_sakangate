@@ -94,6 +94,22 @@ district names are refused by name instead of collapsing into one
 schedule line. Reproduce: `scripts/duplicate_identity_benchmark.py` →
 `docs/duplicate-identity.json`.
 
+## Text door (0.8.0)
+The parsed-dict contracts (0.4.0–0.7.0) never saw the raw text: all
+three JSON doors used plain `json.load`, so duplicate keys resolved
+silently last-wins. On unmodified 0.7.0 (Turkey 2023 day-7 control
+p_upper 0.5926, Aleppo INSPECT_FIRST, scheduled 3360), duplicate
+fragility 0.9-then-0.05 downgraded Aleppo to REOCCUPY_MONITOR with
+exit 0, duplicate magnitude 7.8-then-3.5 cut p_upper to 0.5202, and
+duplicate crews 6-then-1 cut the schedule to 560; NaN/Infinity/1e999
+in `_`-metadata scored, and oversized/deep/invalid-UTF-8 text crashed
+unnamed. 0.8.0 decodes every text door strictly (duplicates at any
+depth, non-finite constants, overflow, >30-digit integers, >100
+nesting, invalid UTF-8, lone surrogates refused by name); bars B1–B5
+pass with valid controls byte-identical to 0.7.0. Headline LOSO
+unchanged, not re-run. Reproduce: `scripts/text_door_benchmark.py` →
+`docs/text-door.json`.
+
 ## What would break these numbers
 - A national catalog with lower completeness magnitude is now filtered to
   the M≥4.5 contract before counting (0.2.0); a catalog that is

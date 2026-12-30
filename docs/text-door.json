@@ -1,0 +1,213 @@
+{
+  "legacy_0.7.0": {
+    "control": {
+      "p_upper": 0.5926,
+      "aleppo": "INSPECT_FIRST",
+      "scheduled_buildings": 3360,
+      "exit": 0
+    },
+    "duplicate_fragility_0.9_then_0.05": "exit 0, Aleppo INSPECT_FIRST->REOCCUPY_MONITOR",
+    "duplicate_magnitude_7.8_then_3.5": "exit 0, p_upper 0.5926->0.5202",
+    "duplicate_crews_6_then_1_plain_and_escaped_key": "exit 0, scheduled 3360->560",
+    "nan_infinity_overflow_in_metadata": "exit 0 (all four)",
+    "known_field_nan_and_1e999": "already refused exit 2 (0.5.0)",
+    "integer_5000_digits": "unnamed ValueError traceback, exit 1",
+    "nesting_depth_10000": "RecursionError traceback, exit 1",
+    "invalid_utf8": "UnicodeDecodeError traceback, exit 1 (assess, gate, model)",
+    "lone_surrogate_district_name": "UnicodeEncodeError traceback at print, exit 1",
+    "gate_duplicate_no_safety_true_then_false": "PASS, exit 0",
+    "gate_duplicate_identical_crews": "PASS, exit 0",
+    "model_duplicate_kappa_1.0_then_1.5": "loaded (sha256 matches parsed dict)",
+    "model_weak_last_nan_deep_extras": "already caught by sha256 (0.4.0)"
+  },
+  "fixed_0.8.0": {
+    "B1_assess_duplicates": {
+      "duplicate_fragility": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: duplicate key 'fragility' — the file says two things and only the last would be scored; keep one value per key"
+      },
+      "duplicate_magnitude": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: duplicate key 'magnitude' — the file says two things and only the last would be scored; keep one value per key"
+      },
+      "duplicate_crews": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: duplicate key 'crews' — the file says two things and only the last would be scored; keep one value per key"
+      },
+      "duplicate_crews_escaped_key": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: duplicate key 'crews' — the file says two things and only the last would be scored; keep one value per key"
+      },
+      "duplicate_identical_crews": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: duplicate key 'crews' — the file says two things and only the last would be scored; keep one value per key"
+      }
+    },
+    "B2_assess_text": {
+      "nan_metadata": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: NaN is not valid JSON and is refused at the text door (write a finite number)"
+      },
+      "infinity_metadata": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: Infinity is not valid JSON and is refused at the text door (write a finite number)"
+      },
+      "neg_infinity_metadata": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: -Infinity is not valid JSON and is refused at the text door (write a finite number)"
+      },
+      "overflow_1e999_metadata": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: number 1e999 overflows to infinity and is refused at the text door"
+      },
+      "integer_5000_digits": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: integer with more than 30 digits refused at the text door (oversized integer)"
+      },
+      "nesting_depth_10000": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: JSON nesting deeper than 100 levels refused (text door)"
+      },
+      "nesting_depth_101": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: JSON nesting deeper than 100 levels refused (text door)"
+      },
+      "invalid_utf8": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: not valid UTF-8 ('utf-8' codec can't decode byte 0xff in position 92: invalid start byte); re-save the file as UTF-8 JSON"
+      },
+      "lone_surrogate_name": {
+        "exit": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate: refusing input text: input: lone surrogate in a string refused at the text door (it cannot be printed or encoded as UTF-8)"
+      }
+    },
+    "B3_gate_text": {
+      "duplicate_no_safety_true_then_false": {
+        "exit": 3,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate gate: refusing scenario: scenario /tmp/sakangate-text-door-je6b5j0d/duplicate_no_safety_true_then_false.json: duplicate key 'no_safety' — the file says two things and only the last would be scored; keep one value per key"
+      },
+      "duplicate_no_safety_false_then_true": {
+        "exit": 3,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate gate: refusing scenario: scenario /tmp/sakangate-text-door-je6b5j0d/duplicate_no_safety_false_then_true.json: duplicate key 'no_safety' — the file says two things and only the last would be scored; keep one value per key"
+      },
+      "duplicate_identical_crews": {
+        "exit": 3,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate gate: refusing scenario: scenario /tmp/sakangate-text-door-je6b5j0d/duplicate_identical_crews.json: duplicate key 'crews' — the file says two things and only the last would be scored; keep one value per key"
+      },
+      "nan_metadata": {
+        "exit": 3,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate gate: refusing scenario: scenario /tmp/sakangate-text-door-je6b5j0d/nan_metadata.json: NaN is not valid JSON and is refused at the text door (write a finite number)"
+      },
+      "integer_5000_digits": {
+        "exit": 3,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate gate: refusing scenario: scenario /tmp/sakangate-text-door-je6b5j0d/integer_5000_digits.json: integer with more than 30 digits refused at the text door (oversized integer)"
+      },
+      "nesting_depth_10000": {
+        "exit": 3,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate gate: refusing scenario: scenario /tmp/sakangate-text-door-je6b5j0d/nesting_depth_10000.json: JSON nesting deeper than 100 levels refused (text door)"
+      },
+      "invalid_utf8": {
+        "exit": 3,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "sakangate gate: refusing scenario: scenario /tmp/sakangate-text-door-je6b5j0d/invalid_utf8.json: not valid UTF-8 ('utf-8' codec can't decode byte 0xff in position 17: invalid start byte); re-save the file as UTF-8 JSON"
+      }
+    },
+    "B4_model_text": {
+      "duplicate_kappa_1.0_then_1.5": {
+        "outcome": "refused",
+        "error": "model artifact: duplicate key 'safety_kappa' — the file says two things and only the last would be scored; keep one value per key"
+      },
+      "duplicate_kappa_1.5_then_1.0": {
+        "outcome": "refused",
+        "error": "model artifact: duplicate key 'safety_kappa' — the file says two things and only the last would be scored; keep one value per key"
+      },
+      "nan_trained_on_extra": {
+        "outcome": "refused",
+        "error": "model artifact: NaN is not valid JSON and is refused at the text door (write a finite number)"
+      },
+      "deep_trained_on_extra": {
+        "outcome": "refused",
+        "error": "model artifact: JSON nesting deeper than 100 levels refused (text door)"
+      },
+      "integer_5000_digits": {
+        "outcome": "refused",
+        "error": "model artifact: integer with more than 30 digits refused at the text door (oversized integer)"
+      },
+      "invalid_utf8": {
+        "outcome": "refused",
+        "error": "model artifact: not valid UTF-8 ('utf-8' codec can't decode byte 0xff in position 7: invalid start byte); re-save the file as UTF-8 JSON"
+      }
+    },
+    "B4_shipped_fingerprint": "f96be1c0fe1dc680",
+    "B5_controls": {
+      "turkey_assess_json": {
+        "exit": 0,
+        "stdout_sha256": "f69b8c740c8beb18cfa25b578e03393748988be3f851161a84f8b5317fd7a310",
+        "stderr": ""
+      },
+      "turkey_assess_sheet": {
+        "exit": 0,
+        "stdout_sha256": "14d487199c8959442dbf5ae89fda782e7f0c18c891caca5d06357e182572433a",
+        "stderr": ""
+      },
+      "morocco_assess_json": {
+        "exit": 0,
+        "stdout_sha256": "27794193abcf5eff3db97932018e5377b011f68615fb38eaa49637377b2a4391",
+        "stderr": ""
+      },
+      "gate_baseline_vs_baseline": {
+        "exit": 0,
+        "stdout_sha256": "487817be0504062d27b657dd19e2801d3aa5cf6abaeb587482455cf01b9a0a9f",
+        "stderr": ""
+      },
+      "gate_regressed": {
+        "exit": 1,
+        "stdout_sha256": "b5fdadc26ad395099cd882907c5e6739f4208cce13841e4d1bfcae3c78dd20d3",
+        "stderr": ""
+      },
+      "valid_metadata_depth50_bigint30": {
+        "exit": 0,
+        "stdout_sha256": "f69b8c740c8beb18cfa25b578e03393748988be3f851161a84f8b5317fd7a310",
+        "stderr": ""
+      },
+      "arabic_and_emoji_pair_name": {
+        "exit": 0,
+        "stdout_sha256": "9f0375cd5017e2b3dc03a1c7a6712e2be399be6fb762caaf64879329ba9a0f62",
+        "stderr": ""
+      }
+    }
+  },
+  "bars": {
+    "B1": true,
+    "B2": true,
+    "B3": true,
+    "B4": true,
+    "B5": true
+  },
+  "residuals": [
+    "identical-value duplicates are refused too: the text is ambiguous even when both copies agree today",
+    "dict-API callers (assess(payload), compare_scenarios, validate_model on an already-parsed dict) bypass the text door by construction; the parsed-dict contracts still apply",
+    "integers over 30 digits and nesting over 100 are refused at the text door even inside _-metadata",
+    "headline LOSO metrics unchanged, not re-run"
+  ]
+}
