@@ -4,8 +4,8 @@ title: "SakanGate: aftershock-window re-occupancy and inspection-crew gate"
 authors:
   - family-names: "AL-MAHMODI"
     given-names: "Sharif Ahmed Mohammed Musaed"
-version: "0.7.0"
-date-released: "2026-12-20"
+version: "0.8.0"
+date-released: "2026-12-30"
 license: MIT
 abstract: >-
   Offline zero-dependency tool that predicts the probability of a damaging

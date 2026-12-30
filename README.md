@@ -207,6 +207,36 @@ unchanged. Headline LOSO unchanged, not re-run. Protocol:
 
 ![Gate contract: masked crew cut and NaN threshold refused by name](docs/screenshots/09-gate-contract.png)
 
+**Text door (0.8.0):** every contract above validates an
+already-parsed dict, but the three JSON text doors — assess input,
+gate scenarios, model artifact — used plain `json.load`, so a file
+could say two things and only the last was scored. Measured live on
+unmodified 0.7.0 (Turkey 2023 day-7 control p_upper 0.5926, Aleppo
+`INSPECT_FIRST`, scheduled 3360): a duplicate district `fragility`
+0.9-then-0.05 silently downgraded Aleppo to `REOCCUPY_MONITOR` with
+exit 0, duplicate `magnitude` 7.8-then-3.5 cut p_upper to 0.5202,
+duplicate `crews` 6-then-1 (also via an escaped key) cut the schedule
+3360 → 560; `NaN`/`Infinity`/`1e999` in `_`-metadata scored; a
+5000-digit integer, depth-10000 nesting, invalid UTF-8 and a lone
+surrogate each crashed with an unnamed traceback; a gate candidate
+with duplicate `no_safety` true-then-false **passed**; `model.json`
+with duplicate `safety_kappa` 1.0-then-1.5 loaded (the checksum sees
+only the parsed dict). Now all three doors decode strictly:
+duplicate keys at any depth, `NaN`/`Infinity` constants, float
+overflow, integers over 30 digits, nesting over 100, invalid UTF-8
+and lone surrogates are refused by name before any contract or
+scoring (assess exit 2, gate/model exit 3 — the existing
+conventions). All five pre-registered bars pass and valid controls
+are byte-identical to 0.7.0 (Turkey/Morocco assess and gate stdout
+sha256 unchanged). Declared residuals: identical-value duplicates
+are refused too (the text is ambiguous even when both copies agree);
+dict-API callers bypass the text door by construction, with the
+parsed-dict contracts still applying; the digit/depth limits apply
+inside `_`-metadata too. Headline LOSO unchanged, not re-run.
+Protocol: `scripts/text_door_benchmark.py` → `docs/text-door.json`.
+
+![Text door: duplicate fragility and NaN refused by name, bars B1-B5](docs/screenshots/10-text-door.png)
+
 No internet, no account, no dependencies: Python ≥3.9 standard library only.
 The model is an auditable JSON file (`src/sakangate/data/model.json`);
 every number in a report can be traced to it.

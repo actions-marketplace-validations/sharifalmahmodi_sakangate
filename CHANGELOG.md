@@ -4,6 +4,32 @@ All notable changes to SakanGate. Semantic versioning; the model JSON and
 gate thresholds are part of the public behaviour and only change in minor
 releases with the evaluation re-run and printed.
 
+## [0.8.0] - 2026-12-30
+- Text door: the three JSON text doors (assess input, gate scenarios,
+  model artifact) now decode strictly instead of plain `json.load` —
+  duplicate keys at any depth (incl. escaped-key and identical-value
+  duplicates), `NaN`/`Infinity`/`-Infinity` constants, float overflow
+  (`1e999`), integers over 30 digits, nesting over 100, invalid UTF-8
+  and lone surrogates are refused by name before any contract or
+  scoring (assess exit 2, gate/model exit 3, existing conventions).
+  Measured live on unmodified 0.7.0 with the Turkey 2023 day-7 example
+  (control p_upper 0.5926, Aleppo INSPECT_FIRST, scheduled 3360):
+  duplicate fragility 0.9-then-0.05 downgraded Aleppo to
+  REOCCUPY_MONITOR exit 0, duplicate magnitude 7.8-then-3.5 cut
+  p_upper to 0.5202, duplicate crews 6-then-1 cut scheduled to 560,
+  NaN/Infinity/1e999 in `_`-metadata scored, 5000-digit integer /
+  depth-10000 nesting / invalid UTF-8 / lone surrogate crashed with
+  unnamed tracebacks, gate candidate with duplicate `no_safety`
+  true-then-false passed, model.json with duplicate `safety_kappa`
+  1.0-then-1.5 loaded. After: pre-registered bars B1-B5 all pass
+  (assess duplicates, assess constants/oversized/deep/UTF-8, gate
+  door, model door, controls byte-identical to 0.7.0 by stdout
+  sha256). Residuals declared: identical-value duplicates refused;
+  dict-API callers bypass the text door (parsed-dict contracts still
+  apply); digit/depth limits apply inside `_`-metadata too. Headline
+  LOSO unchanged, not re-run. scripts/text_door_benchmark.py +
+  docs/text-door.json; 5 new tests (46 total).
+
 ## [0.7.0] - 2026-12-30
 - Gate contract: scenario identity is now the whole input payload minus
   an allowlist — only `crews` may differ in the input (plus `_`-prefixed
