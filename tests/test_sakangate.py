@@ -423,5 +423,81 @@ class TestGateContract(unittest.TestCase):
         self.assertTrue(compare_scenarios(base, explicit)["passed"])
 
 
+class TestTextDoor(unittest.TestCase):
+    """0.8.0: strict JSON decoding at every text door."""
+
+    def test_duplicate_keys_refused_by_name_any_depth(self):
+        from sakangate.contracts import InputContractError, strict_json_loads
+        for text in ('{"crews": 6, "crews": 1}',
+                     '{"crews": 6, "\\u0063rews": 6}',
+                     '{"districts": [{"fragility": 0.9,'
+                     ' "fragility": 0.05}]}'):
+            with self.assertRaises(InputContractError) as ctx:
+                strict_json_loads(text)
+            self.assertIn("duplicate key", str(ctx.exception))
+
+    def test_constants_overflow_oversized_deep_refused(self):
+        from sakangate.contracts import InputContractError, strict_json_loads
+        for text, needle in (('{"_x": NaN}', "NaN"),
+                             ('{"_x": Infinity}', "Infinity"),
+                             ('{"_x": -Infinity}', "Infinity"),
+                             ('{"_x": 1e999}', "1e999"),
+                             ('{"_x": ' + "9" * 31 + "}", "integer"),
+                             ('{"_x": ' + "[" * 101 + "]" * 101 + "}",
+                              "nesting")):
+            with self.assertRaises(InputContractError) as ctx:
+                strict_json_loads(text)
+            self.assertIn(needle, str(ctx.exception))
+
+    def test_invalid_utf8_and_lone_surrogate_refused(self):
+        from sakangate.contracts import InputContractError, strict_json_loads
+        with self.assertRaises(InputContractError) as ctx:
+            strict_json_loads(b'{"name": "X\xff"}')
+        self.assertIn("UTF-8", str(ctx.exception))
+        with self.assertRaises(InputContractError) as ctx:
+            strict_json_loads('{"name": "Aleppo \\ud800"}')
+        self.assertIn("surrogate", str(ctx.exception))
+
+    def test_valid_text_parses_identically(self):
+        from sakangate.contracts import strict_json_loads
+        text = ('{"_meta": {"deep": ' + "[" * 50 + "1" + "]" * 50 +
+                ', "n": ' + "9" * 30 + '}, "name": '
+                '"\\u062d\\u0644\\u0628 \\ud83d\\ude00", "p": 0.5926}')
+        self.assertEqual(strict_json_loads(text), json.loads(text))
+
+    def test_cli_and_gate_and_model_doors(self):
+        import tempfile
+        from sakangate.gate import load_scenario
+        from sakangate.contracts import InputContractError
+        from sakangate.model import ModelContractError
+        root = os.path.join(os.path.dirname(__file__), "..")
+        with open(os.path.join(root, "examples",
+                               "turkey-2023-day7.json")) as fh:
+            turkey = fh.read()
+        with tempfile.TemporaryDirectory() as tmp:
+            dup = os.path.join(tmp, "dup.json")
+            with open(dup, "w") as fh:
+                fh.write(turkey.replace('"crews": 6',
+                                        '"crews": 6, "crews": 1', 1))
+            self.assertEqual(cli_main(["assess", dup, "--json"]), 2)
+            scen = os.path.join(tmp, "scen.json")
+            with open(scen, "w") as fh:
+                fh.write('{"input": {}, "no_safety": true,'
+                         ' "no_safety": false}')
+            with self.assertRaises(InputContractError):
+                load_scenario(scen)
+            with open(os.path.join(root, "src", "sakangate", "data",
+                                   "model.json")) as fh:
+                model_text = fh.read()
+            bad_model = os.path.join(tmp, "model.json")
+            with open(bad_model, "w") as fh:
+                fh.write(model_text.replace(
+                    '"safety_kappa": 1.5',
+                    '"safety_kappa": 1.0, "safety_kappa": 1.5'))
+            with self.assertRaises(ModelContractError) as ctx:
+                load_model(bad_model)
+            self.assertIn("duplicate key", str(ctx.exception))
+
+
 if __name__ == "__main__":
     unittest.main()
