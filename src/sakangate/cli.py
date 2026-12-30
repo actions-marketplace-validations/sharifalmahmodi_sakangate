@@ -1,11 +1,14 @@
 """CLI: sakangate assess input.json [--json] [--no-safety]
-       sakangate gate --baseline B.json --candidate C.json (CI gate, 0.7.0 contract)"""
+       sakangate gate --baseline B.json --candidate C.json (CI gate, 0.7.0 contract)
+Text door (0.8.0): input/scenario/model JSON is decoded strictly —
+duplicate keys, NaN/Infinity, overflow, oversized integers, deep
+nesting, invalid UTF-8 and lone surrogates refused by name."""
 import argparse
 import json
 import sys
 
 from .allocate import sakan_allocate
-from .contracts import validate_payload
+from .contracts import InputContractError, strict_json_loads, validate_payload
 from .features import derive
 from .model import ModelContractError, load_model, model_fingerprint, predict_proba, safety_upper
 from .report import render
@@ -66,7 +69,6 @@ def main(argv=None):
     g.add_argument("--format", choices=("text", "json"), default="text")
     args = parser.parse_args(argv)
     if args.cmd == "gate":
-        from .contracts import InputContractError
         from .gate import compare_scenarios, load_scenario
         try:
             result = compare_scenarios(
@@ -91,13 +93,13 @@ def main(argv=None):
             print("gate: PASS" if result["passed"] else "gate: FAIL")
         return 0 if result["passed"] else 1
     try:
-        with open(args.input, encoding="utf-8") as fh:
-            payload = json.load(fh)
+        with open(args.input, "rb") as fh:
+            payload = strict_json_loads(fh.read(), source="input")
     except OSError as exc:
         print(f"sakangate: cannot read input: {exc}", file=sys.stderr)
         return 2
-    except json.JSONDecodeError as exc:
-        print(f"sakangate: input is not valid JSON: {exc}", file=sys.stderr)
+    except InputContractError as exc:
+        print(f"sakangate: refusing input text: {exc}", file=sys.stderr)
         return 2
     try:
         result = assess(payload, use_safety=not args.no_safety)

@@ -49,10 +49,9 @@ Headline LOSO metrics unchanged, not re-run.
 """
 from __future__ import annotations
 
-import json
 import math
 
-from .contracts import InputContractError
+from .contracts import InputContractError, strict_json_loads
 
 _KEYS = {"input", "no_safety"}
 _RANK = {"REOCCUPY_MONITOR": 0, "RESTRICTED": 1,
@@ -62,12 +61,13 @@ _DEFAULT_BUILDINGS_PER_CREW_DAY = 25
 
 def load_scenario(path):
     try:
-        with open(path, encoding="utf-8") as fh:
-            data = json.load(fh)
+        with open(path, "rb") as fh:
+            # 0.8.0 text door: duplicate keys / NaN / overflow /
+            # oversized / deep / invalid UTF-8 refused by name.
+            data = strict_json_loads(fh.read(),
+                                     source=f"scenario {path}")
     except FileNotFoundError:
         raise InputContractError(f"scenario file not found: {path}") from None
-    except json.JSONDecodeError as exc:
-        raise InputContractError(f"scenario {path}: invalid JSON ({exc})") from None
     except OSError as exc:
         raise InputContractError(
             f"scenario {path}: cannot read ({exc.strerror or exc})") from None
